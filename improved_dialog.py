@@ -1,5 +1,6 @@
 """
-Diálogo mejorado para TicketTracker Pro con funcionalidad de copia
+Ventana para editar tickets con pestañas y opciones de copiar
+Mucho mejor que el diálogo básico anterior
 """
 
 from PyQt6.QtWidgets import (
@@ -14,7 +15,7 @@ import json
 from datetime import datetime
 
 class ImprovedTicketDialog(QDialog):
-    """Diálogo mejorado para crear/editar tickets con funcionalidad avanzada"""
+    """Ventana para crear/editar tickets con todo organizado"""
     
     ticket_saved = pyqtSignal(dict)
     
@@ -28,8 +29,8 @@ class ImprovedTicketDialog(QDialog):
         self.apply_premium_style()
         
     def setup_ui(self):
-        """Configurar interfaz mejorada del diálogo"""
-        # Configuración de ventana
+        """Armar la interfaz con pestañas"""
+        # Configurar ventana
         if self.is_editing:
             ticket_id = self.ticket.get('id', 'N/A') if self.ticket else 'N/A'
             self.setWindowTitle(f"✏️ Editar Ticket - ID: {ticket_id}")
@@ -69,13 +70,13 @@ class ImprovedTicketDialog(QDialog):
         main_layout.addWidget(scroll_area)
         
     def create_header(self, layout):
-        """Crear header con información del ticket"""
+        """Header con info del ticket"""
         header_frame = QFrame()
         header_frame.setFrameStyle(QFrame.Shape.StyledPanel)
         header_layout = QVBoxLayout(header_frame)
         header_layout.setContentsMargins(20, 16, 20, 16)
         
-        # Título principal
+        # Título
         if self.is_editing:
             title_text = f"✏️ Editando Ticket"
             subtitle_text = f"ID: {self.ticket.get('id', 'N/A')} • Creado: {self.ticket.get('fecha_creacion', 'N/A')}"

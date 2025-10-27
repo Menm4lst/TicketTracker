@@ -1,21 +1,22 @@
 """
-Tema oscuro profesional con acentos dorados para TicketTracker Pro
+Colores y estilos para que se vea bien
+Tema oscuro con toques dorados
 """
 
 from PyQt6.QtCore import Qt
 from PyQt6.QtGui import QLinearGradient, QColor
 
 class PremiumDarkTheme:
-    """Tema oscuro premium con acentos dorados"""
+    """Todo lo relacionado con colores y estilos"""
     
-    # Paleta de colores premium
+    # Los colores que usamos
     COLORS = {
-        # Colores principales
-        'primary_gold': '#FFD700',           # Oro brillante
-        'primary_gold_dark': '#B8860B',     # Oro oscuro
-        'primary_gold_light': '#FFF8DC',    # Oro claro
-        'accent_gold': '#DAA520',           # Oro medio
-        'warm_gold': '#FFDC73',             # Oro cálido
+        # Dorados
+        'primary_gold': '#FFD700',           # El dorado principal
+        'primary_gold_dark': '#B8860B',     # Dorado más oscuro
+        'primary_gold_light': '#FFF8DC',    # Dorado clarito
+        'accent_gold': '#DAA520',           # Dorado medio
+        'warm_gold': '#FFDC73',             # Dorado cálido
         
         # Fondos oscuros
         'background_primary': '#1A1A1A',    # Negro suave principal
@@ -51,11 +52,11 @@ class PremiumDarkTheme:
     
     @staticmethod
     def get_premium_style():
-        """Obtener hoja de estilos premium"""
+        """Los estilos CSS para que todo se vea bonito"""
         colors = PremiumDarkTheme.COLORS
         
         return f"""
-        /* === CONFIGURACIÓN GLOBAL === */
+        /* Configuración base */
         QMainWindow, QDialog, QWidget {{
             background-color: {colors['background_primary']};
             color: {colors['text_primary']};

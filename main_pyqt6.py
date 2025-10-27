@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """
-TicketTracker PyQt6 - Aplicación moderna para registrar tickets de soporte técnico
-Desarrollado para técnicos de PC con diseño visual mejorado para Windows 11
+TicketTracker - Para técnicos que no quieren olvidarse de nada
+Básicamente una app para llevar control de tickets sin complicaciones
 """
 
 import sys
@@ -30,7 +30,7 @@ from improved_dialog import ImprovedTicketDialog
 
 
 class TicketTracker(QMainWindow):
-    """Aplicación principal TicketTracker con PyQt6"""
+    """La ventana principal donde pasa todo"""
     
     def __init__(self):
         super().__init__()
@@ -41,7 +41,7 @@ class TicketTracker(QMainWindow):
         self.update_table()
         
     def setup_ui(self):
-        """Configurar interfaz principal"""
+        """Armar toda la interfaz"""
         self.setWindowTitle("TicketTracker - Gestión Profesional de Tickets")
         self.setGeometry(100, 100, 1200, 800)
         self.setMinimumSize(900, 600)
@@ -70,16 +70,16 @@ class TicketTracker(QMainWindow):
         # Tabla de tickets
         self.create_tickets_table(main_layout)
         
-        # Barra de estado
+        # Barra de estado abajo
         self.status_bar = QStatusBar()
         self.setStatusBar(self.status_bar)
         self.status_bar.showMessage("Listo")
         
-        # Aplicar estilos premium
+        # Aplicar el tema oscuro
         self.setStyleSheet(PremiumDarkTheme.get_premium_style())
     
     def create_header(self, layout):
-        """Crear header de la aplicación"""
+        """El título y subtítulo de arriba"""
         header_layout = QHBoxLayout()
         
         # Títulos
@@ -96,7 +96,7 @@ class TicketTracker(QMainWindow):
         header_layout.addLayout(title_layout)
         header_layout.addStretch()
         
-        # Stats rápidas
+        # Contador de tickets a la derecha
         stats_icon = PremiumIcons.get_icon('stats')
         self.stats_label = QLabel(f"{stats_icon} 0 tickets")
         self.stats_label.setProperty("class", "subtitle")
@@ -105,7 +105,7 @@ class TicketTracker(QMainWindow):
         layout.addLayout(header_layout)
     
     def create_menu_bar(self):
-        """Crear barra de menú con opciones"""
+        """Los menús de arriba"""
         menubar = self.menuBar()
         
         # Menú Archivo
@@ -170,7 +170,7 @@ class TicketTracker(QMainWindow):
         help_menu.addAction(docs_action)
     
     def create_toolbar(self, layout):
-        """Crear toolbar de acciones"""
+        """Los botones principales"""
         toolbar_frame = QFrame()
         toolbar_frame.setFrameStyle(QFrame.Shape.StyledPanel)
         toolbar_layout = QHBoxLayout(toolbar_frame)
@@ -215,7 +215,7 @@ class TicketTracker(QMainWindow):
         layout.addWidget(toolbar_frame)
     
     def create_search_section(self, layout):
-        """Crear sección de búsqueda y filtros"""
+        """Caja de búsqueda y filtros"""
         search_frame = QFrame()
         search_frame.setFrameStyle(QFrame.Shape.StyledPanel)
         search_layout = QHBoxLayout(search_frame)
@@ -249,7 +249,7 @@ class TicketTracker(QMainWindow):
         layout.addWidget(search_frame)
     
     def create_tickets_table(self, layout):
-        """Crear tabla de tickets"""
+        """La tabla donde se muestran todos los tickets"""
         self.table = QTableWidget()
         self.table.setColumnCount(7)
         self.table.setHorizontalHeaderLabels([
@@ -274,13 +274,13 @@ class TicketTracker(QMainWindow):
         layout.addWidget(self.table)
     
     def new_ticket(self):
-        """Crear nuevo ticket"""
+        """Abrir ventana para crear ticket nuevo"""
         dialog = ImprovedTicketDialog(self)
         dialog.ticket_saved.connect(self.on_ticket_saved)
         dialog.exec()
     
     def edit_ticket(self):
-        """Editar ticket seleccionado"""
+        """Editar el ticket que esté seleccionado"""
         current_row = self.table.currentRow()
         if current_row < 0:
             QMessageBox.warning(self, "Selección", "Por favor seleccione un ticket para editar")
@@ -298,7 +298,7 @@ class TicketTracker(QMainWindow):
         dialog.exec()
     
     def delete_ticket(self):
-        """Eliminar ticket seleccionado"""
+        """Borrar un ticket (pregunta antes)"""
         current_row = self.table.currentRow()
         if current_row < 0:
             QMessageBox.warning(self, "Selección", "Por favor seleccione un ticket para eliminar")
@@ -323,7 +323,7 @@ class TicketTracker(QMainWindow):
             self.status_bar.showMessage(f"{delete_icon} Ticket {ticket_id} eliminado", 3000)
     
     def export_tickets(self):
-        """Exportar tickets"""
+        """Guardar tickets en archivo"""
         if not self.tickets:
             QMessageBox.information(self, "Exportar", "No hay tickets para exportar")
             return
@@ -388,7 +388,7 @@ class TicketTracker(QMainWindow):
                 QMessageBox.critical(self, "Error", f"❌ Error al exportar tickets:\n{str(e)}")
     
     def filter_tickets(self):
-        """Filtrar tickets según criterios de búsqueda"""
+        """Buscar y filtrar tickets"""
         search_text = self.search_edit.text().lower()
         status_filter = self.status_filter.currentText()
         priority_filter = self.priority_filter.currentText()
@@ -430,13 +430,13 @@ class TicketTracker(QMainWindow):
             # Cliente
             self.table.setItem(row, 1, QTableWidgetItem(ticket.get('cliente', '')))
             
-            # Problema (truncado)
+            # Problema (lo cortamos si es muy largo)
             problema = ticket.get('problema', '')
             if len(problema) > 50:
                 problema = problema[:47] + "..."
             self.table.setItem(row, 2, QTableWidgetItem(problema))
             
-            # Estado con colores premium
+            # Estado con colores
             estado_item = QTableWidgetItem(ticket.get('estado', ''))
             estado = ticket.get('estado', '')
             if estado == 'Completado':
@@ -467,7 +467,7 @@ class TicketTracker(QMainWindow):
                 prioridad_item.setForeground(QColor("#FFFFFF"))
             self.table.setItem(row, 4, prioridad_item)
             
-            # Fecha (solo fecha, sin hora)
+            # Fecha (solo la fecha, sin hora)
             fecha = ticket.get('fecha_creacion', '').split()[0] if ticket.get('fecha_creacion') else ''
             self.table.setItem(row, 5, QTableWidgetItem(fecha))
             
@@ -475,7 +475,7 @@ class TicketTracker(QMainWindow):
             self.table.setItem(row, 6, QTableWidgetItem(ticket.get('tecnico', '')))
     
     def update_stats(self):
-        """Actualizar estadísticas rápidas"""
+        """Actualizar el contador de tickets"""
         total = len(self.tickets)
         pendientes = len([t for t in self.tickets if t.get('estado') == 'Pendiente'])
         en_progreso = len([t for t in self.tickets if t.get('estado') == 'En Progreso'])
@@ -500,7 +500,7 @@ class TicketTracker(QMainWindow):
             self.tickets = []
     
     def save_tickets(self):
-        """Guardar tickets a archivo"""
+        """Guardar todo en el archivo JSON"""
         try:
             with open(self.data_file, 'w', encoding='utf-8') as f:
                 json.dump(self.tickets, f, indent=2, ensure_ascii=False)
@@ -508,7 +508,7 @@ class TicketTracker(QMainWindow):
             QMessageBox.critical(self, "Error", f"❌ Error al guardar tickets:\n{str(e)}")
     
     def on_ticket_saved(self, ticket_data):
-        """Manejar la creación de un nuevo ticket"""
+        """Cuando se crea un ticket nuevo"""
         ticket_data['id'] = str(uuid.uuid4())[:8].upper()
         ticket_data['fecha_creacion'] = datetime.now().strftime("%Y-%m-%d %H:%M")
         ticket_data['fecha_modificacion'] = ticket_data['fecha_creacion']
@@ -521,7 +521,7 @@ class TicketTracker(QMainWindow):
         self.status_bar.showMessage(f"{success_icon} Ticket {ticket_data['id']} creado exitosamente", 3000)
     
     def on_ticket_edited(self, ticket, ticket_data):
-        """Manejar la edición de un ticket existente"""
+        """Cuando se edita un ticket existente"""
         ticket.update(ticket_data)
         ticket['fecha_modificacion'] = datetime.now().strftime("%Y-%m-%d %H:%M")
         
@@ -531,7 +531,7 @@ class TicketTracker(QMainWindow):
         self.status_bar.showMessage(f"{success_icon} Ticket {ticket['id']} actualizado exitosamente", 3000)
     
     def show_about(self):
-        """Mostrar información del desarrollador"""
+        """Info sobre quien hizo esto"""
         about_text = """
         <div style='text-align: center; color: #FFD700; font-family: Segoe UI;'>
         <h2>🎯 TicketTracker</h2>
@@ -566,7 +566,7 @@ class TicketTracker(QMainWindow):
         msg.exec()
     
     def show_contact(self):
-        """Mostrar información de contacto"""
+        """Info de contacto"""
         contact_text = """
         <div style='text-align: center; color: #FFD700; font-family: Segoe UI;'>
         <h2>📧 Contactar Desarrollador</h2>
@@ -603,7 +603,7 @@ class TicketTracker(QMainWindow):
         msg.exec()
     
     def show_documentation(self):
-        """Mostrar documentación de uso"""
+        """Manual de uso"""
         docs_text = """
         <div style='color: #CCCCCC; font-family: Segoe UI;'>
         <h2 style='color: #FFD700; text-align: center;'>📖 Guía de Usuario</h2>
@@ -645,12 +645,12 @@ class TicketTracker(QMainWindow):
         msg.exec()
     
     def show_statistics(self):
-        """Mostrar estadísticas detalladas"""
+        """Mostrar números y estadísticas"""
         if not self.tickets:
             QMessageBox.information(self, "Estadísticas", "No hay tickets para analizar")
             return
         
-        # Calcular estadísticas
+        # Calcular números
         total = len(self.tickets)
         pending = len([t for t in self.tickets if t.get('estado') == 'Pendiente'])
         in_progress = len([t for t in self.tickets if t.get('estado') == 'En Progreso'])
@@ -707,7 +707,7 @@ class TicketTracker(QMainWindow):
         msg.exec()
     
     def create_backup(self):
-        """Crear backup manual de los datos"""
+        """Hacer una copia de seguridad"""
         try:
             timestamp = datetime.now().strftime('%Y%m%d_%H%M%S')
             backup_file = f"tickets_backup_{timestamp}.json"
@@ -727,12 +727,12 @@ class TicketTracker(QMainWindow):
             QMessageBox.critical(self, "Error", f"Error creando backup: {str(e)}")
 
     def closeEvent(self, event):
-        """Manejar cierre de aplicación"""
+        """Cuando se cierra la app"""
         self.save_tickets()
         event.accept()
 
 def main():
-    """Función principal"""
+    """Arrancar todo"""
     app = QApplication(sys.argv)
     
     # Configurar aplicación
@@ -740,7 +740,7 @@ def main():
     app.setApplicationVersion("2.0")
     app.setOrganizationName("ANTWARE Solutions")
     
-    # Configurar fuente por defecto
+    # Fuente por defecto
     font = QFont("Segoe UI", 10)
     app.setFont(font)
     
