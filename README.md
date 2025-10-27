@@ -1,203 +1,146 @@
-# 🎯 TicketTracker Pro - Gestor Profesional de Tickets
+# 🎯 TicketTracker
 
-Una aplicación de escritorio moderna desarrollada con **PyQt6** para ayudar a los técnicos de PC a llevar un control profesional y eficiente de los tickets de soporte. Diseñada específicamente para Windows 11 con una interfaz visual mejorada.
+**Control total de tickets técnicos • Productividad sin olvidos**
 
-## ✨ Características Principales
+## Sobre el proyecto
 
-- **🎨 Interfaz moderna PyQt6**: Diseño profesional optimizado para Windows 11
-- **📱 Diseño responsivo**: Interfaz adaptable con elementos visuales modernos
-- **🎯 Gestión completa de tickets**: Crear, editar, eliminar y buscar tickets
-- **👥 Campos inteligentes**: Cliente, problema, descripción, estado, prioridad, técnico asignado
-- **🔍 Filtros avanzados**: Búsqueda por texto y múltiples filtros (estado, prioridad)
-- **📊 Estadísticas en tiempo real**: Dashboard con métricas visuales
-- **📄 Exportación múltiple**: TXT, JSON y CSV con reportes profesionales
-- **💾 Persistencia automática**: Guardado automático con respaldos
-- **⚙️ Configuración personalizable**: Temas, preferencias y ajustes
-- **🎨 Tema claro y oscuro**: Adaptable a preferencias del usuario
+¿Te suena familiar la situación de terminar un trabajo técnico y después no recordar exactamente qué hiciste para documentarlo? TicketTracker nació precisamente de esa frustración diaria.
 
-## 🚀 Instalación y Uso
+Esta aplicación está pensada para profesionales de IT que se la pasan corriendo entre un trabajo y otro, y al final del día necesitan documentar todo lo que hicieron. Con una interfaz sencilla pero profesional, te ayuda a mantener el control de tus tickets sin que sea una tarea pesada.
 
-### Requisitos del Sistema
-- **Python 3.8 o superior**
-- **Windows 10/11** (interfaz optimizada para Windows 11)
-- **4GB RAM mínimo** (recomendado 8GB)
+## Lo que incluye
 
-### 💻 Instalación para Desarrolladores
+### Interfaz que no molesta
+- Tema oscuro que no cansa la vista (con algunos toques dorados porque se ve bien)
+- Funciona bien en Windows 11, pero no es exclusivo
+- Todo está donde lo esperas encontrar
 
-1. **Clona el repositorio**
-   ```bash
-   git clone https://github.com/tu-usuario/tickettracker-pro.git
-   cd tickettracker-pro
-   ```
+### Manejo de tickets sin complicaciones
+- Creas un ticket en segundos, sin formularios eternos
+- Puedes editarlos después con un diálogo organizado por pestañas
+- Estados básicos: Pendiente, En Progreso, Completado
+- Prioridades: Baja, Media, Alta, Crítica
+- Asignas técnicos y listo
 
-2. **Instala las dependencias**
-   ```bash
-   pip install -r requirements.txt
-   ```
+### Cosas útiles para el día a día
+- Exportas todo a TXT o JSON cuando lo necesites
+- Hay opciones para copiar información rápido a otros sistemas
+- Te muestra estadísticas básicas de lo que llevas
+- Se respalda solo, pero también puedes hacer backup manual
+- Buscas y filtras cuando tienes muchos tickets
 
-3. **Ejecuta la aplicación**
-   ```bash
-   python main_pyqt6.py
-   ```
+### Pensado para trabajar rápido
+- Atajos de teclado para lo más común
+- Se guarda todo automáticamente
+- No se traba ni se cuelga
+- Te avisa si falta algo importante
 
-### 📦 Instalación para Usuarios Finales
+## Cómo empezar
 
-1. **Descargar ejecutable** (método recomendado)
-   - Descarga `TicketTrackerPro.exe` desde releases
-   - Ejecuta directamente, no requiere Python instalado
+### Lo que necesitas
+- Python 3.8 o más nuevo
+- PyQt6 (se instala con pip)
+- Funciona en Windows, pero debería andar en otros lados también
 
-2. **Crear tu propio ejecutable**
-   ```bash
-   python build_exe.py
-   ```
-
-## 📋 Guía de Uso
-
-### 🆕 Crear un Nuevo Ticket
-1. Clic en **"✨ Nuevo Ticket"**
-2. Completa la información del cliente
-3. Describe el problema y detalles técnicos
-4. Asigna estado, prioridad y técnico responsable
-5. Guarda con **"💾 Guardar"**
-
-### ✏️ Gestionar Tickets Existentes
-- **Editar**: Doble clic en cualquier ticket de la tabla
-- **Eliminar**: Selecciona ticket → **"🗑️ Eliminar"**
-- **Buscar**: Barra de búsqueda inteligente en tiempo real
-- **Filtrar**: Combinaciones de estado y prioridad
-  
-### 📊 Dashboard y Estadísticas
-- **Vista general**: Métricas en tiempo real en la parte superior
-- **Códigos de colores**: Estados y prioridades visuales
-- **Contadores dinámicos**: Total, pendientes, en progreso, completados
-
-### 📄 Exportación Profesional
-1. Clic en **"📄 Exportar"**
-2. Selecciona formato:
-   - **TXT**: Reporte profesional legible
-   - **JSON**: Datos estructurados para sistemas
-   - **CSV**: Compatible con Excel/Sheets
-3. Incluye estadísticas y resúmenes automáticos
-
-## 🎨 Estados de Ticket
-
-- **Pendiente**: Tickets recién creados que requieren atención
-- **En Progreso**: Tickets que están siendo trabajados actualmente
-- **Completado**: Tickets resueltos y cerrados
-
-## 🔧 Prioridades
-
-- **Baja**: Problemas menores, no urgentes
-- **Media**: Problemas estándar (predeterminado)
-- **Alta**: Problemas importantes que requieren atención rápida
-- **Crítica**: Problemas urgentes que afectan operaciones críticas
-
-## 💾 Almacenamiento de Datos
-
-Los tickets se guardan automáticamente en un archivo `tickets.json` en el mismo directorio de la aplicación. Este archivo es portable y puede ser respaldado fácilmente.
-
-## ⌨️ Atajos de Teclado
-
-- **Ctrl+N**: Nuevo ticket
-- **Enter**: Editar ticket seleccionado
-- **Delete**: Eliminar ticket seleccionado
-- **Ctrl+F**: Enfocar búsqueda
-- **Escape**: Cancelar diálogos
-
-## 🎯 Casos de Uso Típicos
-
-### Para Técnicos de Campo
-- Registra rápidamente cada cliente visitado
-- Anota problemas encontrados y soluciones aplicadas
-- Marca tickets como completados al finalizar
-- Exporta reporte al final del día
-
-### Para Supervisores
-- Revisa el progreso diario de cada técnico
-- Identifica tickets pendientes o de alta prioridad
-- Exporta datos para sistemas de facturación
-
-### Para Empresas de Soporte
-- Lleva un registro histórico de todos los servicios
-- Facilita el seguimiento de problemas recurrentes
-- Mejora la documentación de procedimientos
-
-## 🔄 Workflow Recomendado
-
-1. **Al iniciar el día**: Revisa tickets pendientes
-2. **Durante el trabajo**: Crea nuevos tickets para cada cliente/problema
-3. **Al completar un servicio**: Actualiza el ticket con la solución aplicada
-4. **Al finalizar el día**: Exporta el reporte y envía a supervisión
-
-## ⚙️ Configuración Avanzada
-
-Accede a **"⚙️ Config"** para personalizar:
-
-- **👤 Técnico por defecto**: Auto-completa tus tickets
-- **🏢 Nombre de empresa**: Aparece en reportes
-- **💾 Respaldos automáticos**: Frecuencia y ubicación
-- **🎨 Tema visual**: Claro, oscuro o automático
-- **📄 Formato de exportación**: TXT, JSON o CSV por defecto
-
-## 🛠️ Personalización y Extensión
-
-### Para Desarrolladores
-El código modular permite fácil personalización:
-
-```python
-# Agregar campos personalizados
-class TicketDialog(QDialog):
-    def setup_ui(self):
-        # Añade tus campos aquí
-        self.custom_field = QLineEdit()
-```
-
-### Extensiones Posibles
-- 🌐 **API Integration**: Conectar con sistemas de ticketing
-- 📧 **Email notifications**: Alertas automáticas
-- 📱 **Mobile companion**: App móvil complementaria
-- 🗄️ **Database backend**: PostgreSQL/MySQL
-- 📈 **Advanced analytics**: Reportes con gráficos
-- 🔗 **Network sync**: Sincronización entre equipos
-
-## � Troubleshooting
-
-### Problemas Comunes
-
-**❌ Error al iniciar la aplicación**
+### Para instalarlo
 ```bash
-# Reinstalar dependencias
-pip install --upgrade PyQt6
+# Bajas el proyecto
+cd TicketTracker
+
+# Si querés usar un entorno virtual (recomendado)
+python -m venv .venv
+.venv\Scripts\activate
+
+# Instalas lo necesario
+pip install PyQt6
+
+# Y lo ejecutas
+python main_pyqt6.py
 ```
 
-**❌ Tickets no se guardan**
-- Verifica permisos de escritura en el directorio
-- Revisa que `tickets.json` no esté bloqueado
+### Si querés probar con datos de ejemplo
+```bash
+python load_demo.py
+```
 
-**❌ Interfaz se ve mal**
-- Actualiza drivers de gráficos
-- Prueba el tema alternativo en configuración
+## Cómo usarlo
 
-**❌ Exportación falla**
-- Verifica espacio libre en disco
-- Cierra archivos CSV/TXT abiertos
+### Para crear un ticket nuevo
+1. "Nuevo Ticket" o `Ctrl+N`
+2. Completás los datos del cliente y qué problema tiene
+3. Le ponés prioridad y asignás quién lo va a hacer
+4. Se guarda solo
 
-### 📞 Soporte Técnico
+### Para editar un ticket
+1. Doble clic en el ticket que querés cambiar
+2. Se abre una ventana con pestañas para ver todo organizado
+3. Podés copiar información rápido para pegarla en otros sistemas
+4. Los cambios se guardan automáticamente
 
-- **📋 Issues**: Reporta bugs en GitHub
-- **💡 Features**: Sugiere mejoras
-- **📚 Wiki**: Documentación completa
-- **💬 Discussions**: Comunidad de usuarios
+### Para exportar todo
+1. Archivo → Exportar Tickets
+2. Elegís TXT (para un reporte) o JSON (datos puros)
+3. Te incluye estadísticas y un resumen
+
+### Atajos útiles
+- `Ctrl+N`: Ticket nuevo
+- `Ctrl+E`: Exportar
+- `Delete`: Borrar el ticket seleccionado
+- `Ctrl+Q`: Cerrar la aplicación
+
+## Archivos importantes
+
+```
+TicketTracker/
+├── main_pyqt6.py          # La aplicación principal
+├── premium_theme.py       # Los estilos y colores
+├── improved_dialog.py     # La ventana para editar tickets
+├── demo_tickets.json      # Tickets de ejemplo para probar
+├── load_demo.py          # Script para cargar los tickets de ejemplo
+├── requirements.txt      # Lo que necesitas instalar
+└── tickets.json          # Acá se guardan tus tickets
+```
+
+## Los menús
+
+### Archivo
+- Nuevo Ticket (`Ctrl+N`)
+- Exportar Tickets (`Ctrl+E`)
+- Salir (`Ctrl+Q`)
+
+### Edición
+- Editar Ticket Seleccionado
+- Eliminar Ticket (`Delete`)
+
+### Herramientas
+- Estadísticas del Sistema
+- Crear Backup Manual
+
+### Ayuda
+- Acerca de: Info del desarrollador
+- Contactar Desarrollador: Información de ANTWARE
+- Documentación: Guía completa
+
+## Desarrollado por ANTWARE
+
+Este proyecto está pensado para profesionales de IT independientemente del sector en el que trabajen. Si sos de esos que andan corriendo todo el día arreglando problemas técnicos y al final del día te das cuenta de que no documentaste la mitad de lo que hiciste, esta herramienta es para vos.
+
+La idea surgió de la frustración de muchos técnicos que, cuando están muy ocupados saltando de un trabajo a otro, se olvidan de cargar los tickets correspondientes. Después tienen que reconstruir todo de memoria, lo cual es un dolor de cabeza tanto para el técnico como para el cliente.
+
+**ANTWARE** desarrolla herramientas prácticas para profesionales que necesitan soluciones que funcionen en el mundo real, no solo en teoría.
+
+### Si necesitás algo personalizado
+- Aplicaciones específicas para tu tipo de trabajo
+- Automatización de tareas repetitivas
+- Sistemas de gestión adaptados a tu flujo de trabajo
+- Integración con sistemas existentes
+
+La filosofía es simple: hacer herramientas que realmente uses, no que instales y después olvides.
+
+## 📄 Licencia
+
+© 2024 ANTWARE - Todos los derechos reservados
 
 ---
 
-## 🏆 Creditos
-
-**Desarrollado con ❤️ para técnicos de PC profesionales**
-
-- **🎨 UI/UX**: Diseño inspirado en Fluent Design de Microsoft
-- **⚡ Performance**: Optimizado para uso diario intensivo  
-- **🔒 Reliability**: Respaldos automáticos y recuperación de datos
-- **🌟 Experience**: Interface intuitiva que reduce tiempo de gestión
-
-**¿Te gusta TicketTracker Pro? ⭐ Dale una estrella en GitHub!**
+**TicketTracker** - Para que no se te escape ni un ticket 🎯
