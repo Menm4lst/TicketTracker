@@ -1,0 +1,13 @@
+[
+  {
+    "cliente": "AARON",
+    "problema": "FALLA MEMORIA",
+    "descripcion": "ANOTAR TODO LO QUE VEA",
+    "estado": "Pendiente",
+    "prioridad": "Media",
+    "tecnico": "AARON SOSA",
+    "id": "fb5423a3",
+    "fecha_creacion": "2025-10-27 11:57",
+    "fecha_modificacion": "2025-10-27 11:57"
+  }
+]

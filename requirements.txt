@@ -1,0 +1,17 @@
+# Requerimientos para TicketTracker
+
+# Dependencias principales
+PyQt6>=6.4.0     # GUI moderna y potente
+pyinstaller>=5.0  # Para crear ejecutables
+pillow>=9.0      # Para manejo de imágenes/iconos (opcional)
+
+# Librerías estándar de Python (ya incluidas)
+# json - Manejo de datos (incluido en Python)
+# uuid - Generación de IDs únicos (incluido en Python)
+# datetime - Manejo de fechas (incluido en Python)
+# os - Operaciones del sistema (incluido en Python)
+
+# Dependencias de desarrollo (opcional)
+pytest>=7.0      # Para tests avanzados (alternativa a unittest)
+black>=22.0      # Para formateo de código
+flake8>=5.0      # Para linting

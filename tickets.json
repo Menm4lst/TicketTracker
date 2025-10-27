@@ -1,0 +1,46 @@
+[
+  {
+    "id": "TKT-001",
+    "cliente": "TechServ Solutions",
+    "problema": "PC no enciende después de corte de luz",
+    "descripcion": "El cliente reporta que después de un corte de luz durante la madrugada, su PC principal no responde al presionar el botón de encendido. No hay luces en el gabinete ni sonidos del ventilador. Ya verificaron que el cable de poder esté conectado correctamente.",
+    "estado": "En Progreso",
+    "prioridad": "Alta",
+    "tecnico": "Juan Pérez",
+    "fecha_creacion": "2024-01-15 09:30:00",
+    "solucion": "Se verificó la fuente de poder con multímetro - completamente quemada. Se reemplazó fuente de 650W certificada 80+ Bronze. PC funcionando normalmente."
+  },
+  {
+    "id": "TKT-002",
+    "cliente": "Consultorio Médico Dr. García",
+    "problema": "Pantalla azul frecuente en sistema de gestión",
+    "descripcion": "El sistema de gestión de pacientes muestra BSOD (pantalla azul) aproximadamente 3-4 veces por día. Error más común: MEMORY_MANAGEMENT. Afecta la productividad del consultorio.",
+    "estado": "Pendiente",
+    "prioridad": "Crítica",
+    "tecnico": "María López",
+    "fecha_creacion": "2024-01-15 14:15:00",
+    "solucion": ""
+  },
+  {
+    "id": "TKT-003",
+    "cliente": "Estudio Contable Rodríguez & Asociados",
+    "problema": "Internet lento en toda la oficina",
+    "descripcion": "Desde hace una semana, la conexión a internet está extremadamente lenta en todas las estaciones de trabajo. Las descargas que antes tomaban segundos ahora toman varios minutos. Afecta el trabajo con la AFIP y sistema contable en la nube.",
+    "estado": "Completado",
+    "prioridad": "Media",
+    "tecnico": "Carlos Ruiz",
+    "fecha_creacion": "2024-01-14 11:00:00",
+    "solucion": "Se identificó que el router principal tenía firmware desactualizado y configuración DNS incorrecta. Se actualizó firmware, se configuraron DNS de Cloudflare (1.1.1.1) y se optimizó QoS. Velocidad restaurada completamente."
+  },
+  {
+    "id": "TKT-004",
+    "cliente": "Tienda de Ropa 'Moda Actual'",
+    "problema": "Sistema de punto de venta no conecta con impresora fiscal",
+    "descripcion": "El software de POS no puede comunicarse avec la impresora fiscal Hasar. El error aparece al intentar emitir cualquier comprobante. La impresora enciende y pasa autotest correctamente.",
+    "estado": "En Progreso",
+    "prioridad": "Alta",
+    "tecnico": "Ana Martínez",
+    "fecha_creacion": "2024-01-15 16:45:00",
+    "solucion": ""
+  }
+]
